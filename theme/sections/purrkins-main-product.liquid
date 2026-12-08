@@ -1271,7 +1271,7 @@
       });
 
       // Dynamic sync with app subscription plans & discount
-      fetch('/apps/purrkins/subscription-plans')
+      fetch('https://purrkinsnew.duckdns.org/api/free-sample/subscription-plans?shop={{ shop.permanent_domain | url_encode }}')
           .then(res => res.json())
           .then(data => {
               if (data && data.success && data.discountPercent) {

@@ -354,7 +354,8 @@ if (!customElements.get('cart-drawer-component')) {
  * Dynamic sync with app subscription plans & discount
  */
 _win.purrkinsSyncSubscriptionPlans = function() {
-  fetch('/apps/purrkins/subscription-plans')
+  const shopDomain = (window.Shopify && window.Shopify.shop) || 'purrkins-new-iejue1b0.myshopify.com';
+  fetch('https://purrkinsnew.duckdns.org/api/free-sample/subscription-plans?shop=' + encodeURIComponent(shopDomain))
     .then((/** @type {any} */ res) => res.json())
     .then((/** @type {any} */ data) => {
       if (data && data.success) {
@@ -424,7 +425,8 @@ _win.purrkinsChangeDeliveryFrequency = async function(frequency, selectEl) {
 
     if (!backendPlans || backendPlans.length === 0) {
       try {
-        const res = await fetch('/apps/purrkins/subscription-plans');
+        const shopDomain = (window.Shopify && window.Shopify.shop) || 'purrkins-new-iejue1b0.myshopify.com';
+        const res = await fetch('https://purrkinsnew.duckdns.org/api/free-sample/subscription-plans?shop=' + encodeURIComponent(shopDomain));
         const data = await res.json();
         if (data && data.success) {
           _win.purrkinsBackendPlans = data.plans || [];
