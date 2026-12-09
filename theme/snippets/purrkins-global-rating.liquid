@@ -1,5 +1,9 @@
-{% assign rating = shop.metafields.purrkins.global_reviews_rating.value | default: 5 | round %}
-{% assign count = shop.metafields.purrkins.global_reviews_count.value | default: 2 %}
+{% assign count = shop.metafields.purrkins.global_reviews_count.value | default: 0 | plus: 0 %}
+{% if count > 0 %}
+  {% assign rating = shop.metafields.purrkins.global_reviews_rating.value | default: 0 | round %}
+{% else %}
+  {% assign rating = 0 %}
+{% endif %}
 
 <div
   class="pc-preview-badge purrkins-global-reviews"
@@ -48,6 +52,6 @@
     {% endfor %}
   </div>
   <div style="font-size: 14px; font-weight: 500; color: #595961;" id="pc-preview-text">
-    {{ count }} Review{% if count != 1 %}s{% endif %}
+    {% if count > 0 %}{{ count }} Review{% if count != 1 %}s{% endif %}{% else %}No reviews yet{% endif %}
   </div>
 </div>

@@ -238,6 +238,10 @@
           summaryStarsEl.textContent = generateStars(avg);
 
           if (data.reviews.length === 0) {
+            const previewBadgeText = document.getElementById('pc-preview-text');
+            if (previewBadgeText) previewBadgeText.textContent = 'No reviews yet';
+            const previewBadgeStars = document.getElementById('pc-preview-stars');
+            if (previewBadgeStars) previewBadgeStars.textContent = '☆☆☆☆☆';
             listContainer.innerHTML = '<p>No reviews yet. Be the first to review!</p>';
             return;
           }
