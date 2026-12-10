@@ -163,6 +163,10 @@
               window['purrkinsUpdateWishlistButtons'](qvContainer);
             }
 
+            if (typeof window.purrkinsSyncGlobalRatings === 'function') {
+              window.purrkinsSyncGlobalRatings(qvContainer);
+            }
+
             if (typeof window.initPurrkinsBenefitsSliders === 'function') {
               window.initPurrkinsBenefitsSliders(qvContainer);
             } else if (typeof window.initBenefitsSliders === 'function') {
